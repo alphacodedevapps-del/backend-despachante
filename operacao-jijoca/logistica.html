@@ -206,7 +206,7 @@ scene('Abertura',9,t=>{bg('#ff8a3d','#ffd23f');sun(W/2,H*.95,240,'#fff2b0');
 
 scene('Quem vai',14,t=>{bg('#8fd8ff','#e6f7ff');txt('7 PESSOAS · 2 CARROS',W/2,70,56,'#ffd23f');
  rr(40,120,580,560,28,'#fff','#1d1430');rr(660,120,580,560,28,'#fff','#1d1430');
- txt('CARRO 1',330,165,44,'#3a6ea5','center','Luckiest Guy',null);txt('CARRO 2',950,165,44,'#e94f37','center','Luckiest Guy',null);
+ txt('CARRO 1',330,165,44,'#3a6ea5','center','Luckiest Guy',null);txt('CARRO 2',950,165,44,'#e94f37','center','Luckiest Guy',null);if(t>5){rr(790,380,320,46,23,'#ffd23f','#1d1430');txt('MOTORISTA: JULIANA',950,404,24,'#1d1430','center','Luckiest Guy',null)}
  car2(330,330,{col:'#3a6ea5'});car2(950,330,{});
  G1.forEach((k,i)=>{const a=cl((t-1.5-i*.5)*2);if(a>0){X.globalAlpha=a;ch(k,160+i*170,620,{s:.6,arms:'wave'});txt(C[k].n,160+i*170,650,26,'#1d1430','center','Luckiest Guy',null);X.globalAlpha=1}});
  G2.forEach((k,i)=>{const a=cl((t-5.5-i*.5)*2);if(a>0){X.globalAlpha=a;ch(k,750+i*135,620,{s:.6,arms:'wave'});txt(C[k].n,750+i*135,650,26,'#1d1430','center','Luckiest Guy',null);X.globalAlpha=1}})});
@@ -217,12 +217,12 @@ scene('Sábado · antes das 11h',13,t=>{bg('#bfe9ff','#f2fbff');info(t,'SÁBADO'
  pin(680,560,'VICTOR',true,'#3a6ea5');pin(820,330,'BRENO',k>.28,'#3a6ea5');pin(1000,520,'GUSTAVO',k>.62,'#3a6ea5');pin(1160,250,'JS',k>.98,'#ffd23f');
  miniCar(x,y-10,'#3a6ea5',.4)});
 
-scene('Sábado · 11h',11,t=>{bg('#8fd8ff','#e6f7ff');info(t,'SÁBADO','11:00','Encontro na|JS Veículos',['Local: JS Veículos, Tianguá','Os 2 carros reunidos','Os 7 participantes']);
+scene('Sábado · 11h',11,t=>{bg('#8fd8ff','#e6f7ff');info(t,'SÁBADO','11:00','Encontro na|JS Veículos',['Local: JS Veículos, Tianguá','Carro 2 chega com a Juliana','Os 2 carros reunidos','Os 7 participantes']);
  rr(640,180,580,250,8,'#f4f1de','#1d1430');rr(640,150,580,60,8,'#2b59c3','#1d1430');txt('JS VEÍCULOS',930,180,40,'#fff');
  X.save();X.translate(0,0);car2(lerp(560,780,eo(t/1.5)),520,{col:'#3a6ea5',spin:t<1.5?T*10:0});car2(lerp(1400,1090,eo((t-.8)/1.5)),520,{f:-1,spin:t<2.3?T*10:0});X.restore();
  keys.forEach((k,i)=>{const a=cl((t-2.5-i*.25)*2);if(a>0){X.globalAlpha=a;ch(k,660+i*85,690,{s:.55,arms:t>8?'up':'swing'});X.globalAlpha=1}});clock('11:00')});
 
-scene('Sábado · 12h',13.5,t=>{bg('#5bc0f8','#ffe7a8');info(t,'SÁBADO','12:00','Saída de Tianguá|rumo a Jijoca',['Os 2 carros juntos','Chegada prevista: 14h30','Margem até ~15h30']);
+scene('Sábado · 12h',13.5,t=>{bg('#5bc0f8','#ffe7a8');info(t,'SÁBADO','12:00','Saída de Tianguá|rumo a Jijoca',['Os 2 carros juntos','Carro 2: Juliana ao volante','Chegada prevista: 14h30','Margem até ~15h30']);
  rr(610,120,630,520,28,'#f4e3b0','#1d1430');X.save();X.beginPath();X.roundRect(610,120,630,520,28);X.clip();X.fillStyle='#2bb8c9';X.beginPath();X.moveTo(860,120);X.quadraticCurveTo(1000,170,1240,160);X.lineTo(1240,120);X.fill();
  hills('#7bb36a00',0,0,1,0);for(let i=0;i<5;i++)ell(700+i*30,560-i*20,60,26,'#6aa35a');X.restore();txt('OCEANO',1100,140,22,'#fff','center','Luckiest Guy',null);
  const P=[[700,540],[820,420],[930,380],[1050,280],[1130,215]];const k=eo((t-1)/9);const [x,y]=route(P,k,'#ff5a36');
@@ -259,7 +259,7 @@ scene('Domingo · almoço',15,t=>{bg('#47b6f0','#d9f6ff');
 scene('Encerramento',8.5,t=>{bg('#ff9a5a','#ffd9a0');sun(1180,140,50,'#fff0b0');
  X.fillStyle='#e9c890';X.fillRect(560,560,720,160);house(760,580,'#fff','#2bb8c9');keys.forEach((k,i)=>ch(k,640+i*95,700,{s:.5,arms:'hold'}));info(t,'DOMINGO','FIM DA TARDE','Retorno à casa e|fim da viagem',['Organizar as coisas','Arrumar as malas','Encerrar a viagem']);});
 
-const RS=[['SÁB','até 11h','Victor busca Breno e Gustavo'],['SÁB','11h','Encontro na JS Veículos'],['SÁB','12h','Saída para Jijoca'],['SÁB','14h30–15h30','Chegada na casa'],['SÁB','19h–22h','Torneio de vôlei de praia'],['SÁB','~22h','Churrasco e resenha'],['DOM','manhã','2º torneio na arena'],['DOM','tarde','Almoço, praia e encerramento']];
+const RS=[['SÁB','até 11h','Victor busca Breno e Gustavo'],['SÁB','11h','Encontro na JS (Juliana traz o carro 2)'],['SÁB','12h','Saída para Jijoca'],['SÁB','14h30–15h30','Chegada na casa'],['SÁB','19h–22h','Torneio de vôlei de praia'],['SÁB','~22h','Churrasco e resenha'],['DOM','manhã','2º torneio na arena'],['DOM','tarde','Almoço, praia e encerramento']];
 scene('Resumo',18,t=>{bg('#ffcf3f','#ff8a3d');txt('RESUMO DA LOGÍSTICA',W/2,60,50,'#fff');
  rr(140,100,1000,580,28,'#fff','#1d1430');
  RS.forEach((r,i)=>{const a=cl((t-.8-i*1.1)*3);if(a<=0)return;X.globalAlpha=a;const y=150+i*66;
