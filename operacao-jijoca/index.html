@@ -199,9 +199,20 @@ const EL=3.45;scene('O Elenco',keys.length*EL,t=>{const i=Math.min(keys.length-1
  const w=c.bio.split('. ');w.forEach((q,j)=>X.fillText(q+(j<w.length-1?'.':''),820,360+j*46));X.globalAlpha=1;
  txt('REFERÊNCIA DE PERSONAGEM '+(i+1)+'/7',820,520,26,'#1d1430','center','Luckiest Guy',null)});
 
+const PR=[['SÁB','11:00','Encontro na JS Veículos'],['SÁB','12:00','Saída de Tianguá rumo a Jijoca'],['SÁB','14:30–15:30','Chegada na casa da Luana'],['SÁB','19:00–22:00','Torneio de vôlei de praia'],['SÁB','22:00','Churrasco e resenha dos 7'],['DOM','Manhã','2º torneio: Victor, Gustavo e Breno'],['DOM','Tarde','Almoço, praia e encerramento']];
+scene('A programação',25,t=>{sky('#2bb8c9','#7fe0ec');for(let i=0;i<12;i++)circ((i*150+T*20)%W,650+sin(i)*30,40,'#ffffff22');
+ X.save();X.translate(W/2,H/2+10);X.rotate(-.015);rr(-470,-300,940,600,24,'#fff7dd','#1d1430');X.restore();
+ txt('A PROGRAMAÇÃO',W/2,95,58,'#ff5a36');
+ PR.forEach((r,i)=>{const a=cl((t-1.2-i*2.6)*3);if(a<=0)return;X.globalAlpha=a;const y=175+i*66,x=250+(1-a)*60;
+  rr(x,y-24,70,48,14,r[0]=='SÁB'?'#ffd23f':'#57c4e5','#1d1430');txt(r[0],x+35,y,24,'#1d1430','center','Luckiest Guy',null);
+  txt(r[1],x+100,y,30,'#ff5a36','left','Luckiest Guy',null);X.font="800 28px Nunito";X.fillStyle='#1d1430';X.textAlign='left';X.fillText(r[2],x+330,y);
+  if(t>1.2+i*2.6+1)txt('✔',x+780,y,34,'#3fae5a','center','Nunito',null);X.globalAlpha=1});
+ ch('luana',1150,700,{s:.9,f:-1,arms:'hold',talk:pos.talk=='luana'});
+},[[2,4.4,'luana','Cronograma oficial. Impresso, plastificado e no grupo.'],[20,23,'luana','Quem atrasar, lava a louça do churrasco!']]);
+
 scene('1 · A preparação',22,t=>{sky('#7fd3ff','#d8f3ff');sun(1100,110,60);cloud(200,120,1);cloud(700,80,.8);
  hills('#5aa469',470,30,180,0);hills('#3d8b57',520,20,120,300);txt('SERRA DA IBIAPABA',300,420,22,'#fff');
- sand(600,'#c9b48a');house(60,600,'#ffe8a3','#2b59c3');badge('TIANGUÁ · CASA DO VICTOR');
+ sand(600,'#c9b48a');house(60,600,'#ffe8a3','#2b59c3');badge('TIANGUÁ · CASA DO VICTOR');clock(t<12?'10:15':'10:40');
  const fx=t<9?700:lerp(700,1500,eo((t-13)/3));
  fusca(fx,640,{spin:t>13?T*10:0,lug:t>5,pass:t>12?['breno','gustavo','victor']:null,b:t>13?sin(T*20)*2:0});
  if(t<12){const vx=t<2?lerp(260,560,t/2):t<5?560:t<9?620:lerp(620,700,(t-9)/2);
@@ -236,8 +247,8 @@ scene('3 · A viagem',22,t=>{const sp=t*420;sky('#5bc0f8','#ffe7a8');sun(1050,12
  if(t<3&&t>1){txt('VRUUUM!',640,300,80,'#ff5a36')}
 },[[3,5,'brenda','Meninos, a gente vai na frente! Quem chegar por último lava a louça!'],[5.2,7.4,'victor','Saudade do Itamar... mas esse ar-condicionado, hein?'],[8.6,10.2,'gustavo','CABRA! CABRA NA PISTA!'],[10.4,11.6,'breno','Ela tá olhando pra mim... ela sabe que eu sou branco!'],[13,15.4,'luana','Atenção, grupo: a casa libera às 14h30. Sem atrasos!'],[16.2,18.4,'victor','Gustavo, para de cantar! Tá assustando até a cabra.'],[18.6,21,'gustavo','Placa: Jijoca! Chegamos, gente!']]);
 
-scene('4 · A casa',15,t=>{sky('#5bc0f8','#bfefff');sun(1080,110,60);hills('#f6e2a4',420,40,300,0);X.fillStyle='#2bb8c9';X.fillRect(0,470,W,40);sand(500);
- palm(80,560,1);palm(1200,580,1.1);house(430,560,'#fff','#2bb8c9');clock('15:00');badge('JIJOCA · A CASA');
+scene('4 · A casa',16.5,t=>{sky('#5bc0f8','#bfefff');sun(1080,110,60);hills('#f6e2a4',420,40,300,0);X.fillStyle='#2bb8c9';X.fillRect(0,470,W,40);sand(500);
+ palm(80,560,1);palm(1200,580,1.1);house(430,560,'#fff','#2bb8c9');clock('14:30–15:30');badge('JIJOCA · A CASA');
  rr(560,420,0,0,0);
  const order=['luana','victor','breno','gustavo','ju','brenda','carol'];
  order.forEach((k,i)=>{const st=.2+i*.35;let x=lerp(-100-i*60,300+i*110,eo((t-st)/2));if(t>7.5)x=lerp(300+i*110,610,eo((t-7.5-i*.15)/1.2));
@@ -268,7 +279,7 @@ scene('5 · Torneio de sábado',26,t=>{sky('#0e1036','#2a2366');for(let i=0;i<40
  if(round<3)ball(bx,by,16,fire);
  if(round==0&&p>.2&&p<1.6)txt('SAQUE METEORO!!!',640,180,60,'#ff5a36');
  if(round==1&&p>2.6&&p<4)txt('DEFESA DA MURALHA!',640,180,56,'#ffd23f');
- if(t>19.5){X.fillStyle='#000b';X.fillRect(0,0,W,H);txt('PLACAR:  ? x ?',W/2,260,90,'#fff');txt('A DISPUTA PELO PÓDIO SEGUE...',W/2,380,46,'#ffd23f');
+ if(t>19.5){X.fillStyle='#000b';X.fillRect(0,0,W,H);txt('PLACAR:  ? x ?',W/2,260,90,'#fff');txt('RUMO AO PÓDIO E AO TROFÉU!',W/2,380,46,'#ffd23f');txt('JOGOS ATÉ ~22H',W/2,450,34,'#fff');
   ['victor','carol','gustavo','ju'].forEach((k,i)=>ch(k,300+i*230,690,{s:.8,arms:'up',mood:'happy',talk:pos.talk==k}))}
 },[[1.6,3.6,'gustavo','Victor, isso foi saque ou foi míssil?!'],[3.8,6,'victor','Isso é treino de Fusca: muita força, pouca direção!'],[8.8,10.6,'carol','NÃO CAI NA MINHA QUADRA! NEM A BOLA, NEM A AUTOESTIMA!'],[11,12.8,'ju','Pela minha planilha, essa bola era indefensável.'],[16.2,18.4,'gustavo','Tô bem! Só engoli meio litoral.'],[20,23,'ju','Ninguém relaxa! O primeiro lugar ainda tá em jogo!'],[23,25.6,'victor','Fé no saque, Carol. O pódio tá logo ali!']]);
 
@@ -307,7 +318,7 @@ scene('7 · Domingo: segundo torneio',22,t=>{
 },[[4.4,6.6,'gustavo','Eu tô acordado. Meus olhos é que ainda tão no churrasco.'],[6.6,8.8,'breno','Alguém me passa protetor... e uma alma nova.'],[9.6,12.4,'victor','Bora, rapaziada! Ontem foi resenha, hoje é guerra!'],[13.6,15.6,'gustavo','Cadê o sono agora, hein? CADÊ?!'],[16,18,'breno','Mergulhei! Virei croquete de areia, mas defendi!']]);
 
 scene('8 · Almoço em Jijoca',15,t=>{sky('#47b6f0','#d9f6ff');sun(1080,100,60);X.fillStyle='#1fa3c9';X.fillRect(0,300,W,120);for(let i=0;i<10;i++){X.strokeStyle='#ffffff88';X.lineWidth=3;X.beginPath();X.arc(((i*140+T*40)%(W+100))-50,340+(i%3)*20,20,PI,0);X.stroke()}
- sand(420,'#f6e2b3');rr(380,470,520,110,50,'#5fd4e6','#1d1430');badge('JIJOCA · BEACH CLUB');clock('13:00');
+ sand(420,'#f6e2b3');rr(380,470,520,110,50,'#5fd4e6','#1d1430');badge('JIJOCA · LAGOM BEACH (OU PERTO)');clock('13:00');
  for(const ux of[150,1130]){X.fillStyle='#8a5a2b';X.fillRect(ux-4,330,8,240);X.fillStyle=ux<640?'#ff5a36':'#ffd23f';X.beginPath();X.ellipse(ux,330,110,40,0,PI,0);X.fill()}
  palm(60,480,1);palm(1230,470,1.05);
  ch('victor',170,700,{s:.8,arms:'hold',talk:pos.talk=='victor'});ch('carol',300,700,{s:.8,talk:pos.talk=='carol'});
