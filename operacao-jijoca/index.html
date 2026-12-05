@@ -184,14 +184,14 @@ function lights(n){for(let i=0;i<n;i++){const x=i*W/(n-1);circ(x,60+sin(i)*14+20
 const S=[];
 function scene(chap,d,draw,lines=[]){S.push({chap,d,draw,lines})}
 
-scene('Abertura',9,t=>{sky('#ff8a3d','#ffd23f');sun(W/2,H*.9,260,'#fff2b0');
+scene('Abertura',13,t=>{sky('#ff8a3d','#ffd23f');sun(W/2,H*.9,260,'#fff2b0');
  for(let i=0;i<14;i++){X.save();X.translate(W/2,H*.9);X.rotate(i/14*PI*2+T*.2);X.fillStyle='#ffffff22';X.beginPath();X.moveTo(0,0);X.lineTo(900,-60);X.lineTo(900,60);X.fill();X.restore()}
  fusca(lerp(-200,420,eo(t/2.5)),H-40,{spin:T*8,b:sin(T*14)*2});car2(lerp(W+200,870,eo((t-.6)/2.5)),H-40,{f:-1,spin:T*8});
  const z=eo((t-1.5)/1);X.save();X.translate(W/2,250);X.scale(z,z);X.rotate(sin(T*3)*.03);txt('OPERAÇÃO',0,-60,110,'#fff');txt('JIJOCA',0,60,170,'#ffd23f');X.restore();
  if(t>3.6){X.globalAlpha=cl((t-3.6)*2);txt('7 AMIGOS. 2 CARROS. 2 TORNEIOS.',W/2,430,46,'#fff');txt('E UMA VIAGEM QUE PROMETE DAR HISTÓRIA!',W/2,490,46,'#ff5a36','center','Luckiest Guy','#fff');X.globalAlpha=1}});
 
 const keys=Object.keys(C);
-scene('O Elenco',keys.length*2.8,t=>{const i=Math.min(keys.length-1,Math.floor(t/2.8)),lt=t-i*2.8,k=keys[i],c=C[k];
+const EL=3.45;scene('O Elenco',keys.length*EL,t=>{const i=Math.min(keys.length-1,Math.floor(t/EL)),lt=t-i*EL,k=keys[i],c=C[k];
  X.fillStyle=c.shirt;X.fillRect(0,0,W,H);for(let j=0;j<20;j++){X.fillStyle='#ffffff18';X.fillRect(((j*90+T*60)%(W+200))-200,0,40,H)}
  X.save();X.translate(W/2,H/2);X.rotate(-.04);rr(-560,-250,1120,500,30,'#fff','#1d1430');X.restore();
  const sx=lerp(-200,380,eo(lt*2));ch(k,sx,600,{s:2,arms:lt>.6?'wave':'swing',walk:lt<.5,mood:k=='breno'&&lt>1.6?'shock':'happy',red:k=='breno'?cl((lt-1.6)*2):0});
@@ -199,7 +199,7 @@ scene('O Elenco',keys.length*2.8,t=>{const i=Math.min(keys.length-1,Math.floor(t
  const w=c.bio.split('. ');w.forEach((q,j)=>X.fillText(q+(j<w.length-1?'.':''),820,360+j*46));X.globalAlpha=1;
  txt('REFERÊNCIA DE PERSONAGEM '+(i+1)+'/7',820,520,26,'#1d1430','center','Luckiest Guy',null)});
 
-scene('1 · A preparação',17,t=>{sky('#7fd3ff','#d8f3ff');sun(1100,110,60);cloud(200,120,1);cloud(700,80,.8);
+scene('1 · A preparação',22,t=>{sky('#7fd3ff','#d8f3ff');sun(1100,110,60);cloud(200,120,1);cloud(700,80,.8);
  hills('#5aa469',470,30,180,0);hills('#3d8b57',520,20,120,300);txt('SERRA DA IBIAPABA',300,420,22,'#fff');
  sand(600,'#c9b48a');house(60,600,'#ffe8a3','#2b59c3');badge('TIANGUÁ · CASA DO VICTOR');
  const fx=t<9?700:lerp(700,1500,eo((t-13)/3));
@@ -211,7 +211,7 @@ scene('1 · A preparação',17,t=>{sky('#7fd3ff','#d8f3ff');sun(1100,110,60);clo
   if(t<12.5){circ(1040,560,18,'#fff','#1d1430')}}
 },[[0.4,2.6,'victor','Itamar, meu filho... hoje é o dia. OPERAÇÃO JIJOCA!'],[3,5,'victor','A mala voou?! Calma, motor atrás, mala na frente, fé no meio!'],[5.4,8.6,'victor','Amarrei no teto com cadarço e oração. Engenharia cearense!'],[10.5,12,'breno','Passei protetor fator 100. Três vezes.'],[11.2,12.6,'gustavo','Trouxe a bola, a caixinha de som e zero roupa.'],[13,16,'victor','Partiu buscar o resto da tropa! 🚗💨']]);
 
-scene('2 · O encontro',14,t=>{sky('#8fd8ff','#e6f7ff');sun(150,100,50);sand(560,'#b8b8b8');X.fillStyle='#9a9a9a';X.fillRect(0,560,W,8);
+scene('2 · O encontro',15.5,t=>{sky('#8fd8ff','#e6f7ff');sun(150,100,50);sand(560,'#b8b8b8');X.fillStyle='#9a9a9a';X.fillRect(0,560,W,8);
  rr(260,240,760,320,8,'#f4f1de','#1d1430');rr(260,200,760,70,8,'#2b59c3','#1d1430');txt('JS VEÍCULOS',640,236,54,'#fff');rr(320,330,260,230,6,'#9fd8ee','#1d1430');rr(700,330,260,230,6,'#9fd8ee','#1d1430');
  clock('11:00');badge('TIANGUÁ');
  fusca(330,690,{});
@@ -317,7 +317,7 @@ scene('8 · Almoço em Jijoca',15,t=>{sky('#47b6f0','#d9f6ff');sun(1080,100,60);
  X.globalAlpha=.5;X.fillStyle='#55a';X.fillRect(380,520,520,60);X.globalAlpha=1;
 },[[0.6,2.8,'luana','Mesa pra sete, de frente pro mar. Tudo dentro do cronograma!'],[3,5.2,'victor','Quero um peixe, um açaí e um cochilo, nessa ordem.'],[5.4,7.6,'gustavo','Piscina! Agora sim eu tô acordado!'],[7.8,9.8,'breno','Eu fico aqui na sombra. Na sombra da sombra.'],[10,12.2,'brenda','Pôr do sol na duna? Já marquei 14 stories pra isso.'],[12.4,14.6,'carol','Melhor fim de semana. Mesmo com a carne do Gustavo.']]);
 
-scene('9 · Encerramento',17,t=>{
+scene('9 · Encerramento',19,t=>{
  if(t<8){sky('#ff9a5a','#ffd9a0');sun(1050,200,70,'#fff0b0');hills('#f2c98b',420,30,260,0);sand(560,'#e9c890');house(430,580,'#fff','#2bb8c9');badge('HORA DE VOLTAR');
   fusca(240,690,{lug:true,pass:t>6?['breno','gustavo','victor']:null});car2(1030,690,{f:-1,pass:t>6?['luana','carol','brenda','ju']:null});
   if(t<6){const ks=['victor','breno','gustavo','ju','brenda','carol','luana'];ks.forEach((k,i)=>ch(k,lerp(620,200+i*150,eo(t/2)),700,{s:.75,walk:t<2,arms:t>2.5&&t<4?'hold':'swing',mood:k=='victor'&&t>3.5&&t<5?'shock':'happy',talk:pos.talk==k,red:k=='breno'?.8:0}))}
@@ -361,6 +361,7 @@ function sched(){if(!mOn||!ac)return;while(nt<ac.currentTime+.3){if(playing){con
 function startMusic(){try{ac=ac||new AudioContext();ac.resume();if(!mOn){mOn=true;nt=ac.currentTime;sched();sb.textContent='🔊 Som'}}catch(e){}}
 sb.addEventListener('click',()=>{if(mOn){mOn=false;sb.textContent='🔇 Som'}else startMusic()});
 document.fonts.ready.then(()=>{});requestAnimationFrame(loop);
+window.__R=t=>{T=t;frame()};window.__total=total;window.__starts=starts;
 }
 </script>
 </body>
