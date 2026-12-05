@@ -60,6 +60,7 @@ gustavo:{n:'Gustavo',skin:'#8a5634',hair:'#140c08',hs:'buzz',shirt:'#3fae5a',sh:
 ju:{n:'Ju',skin:'#e7b48c',hair:'#5a3220',hs:'pony',shirt:'#8e5bd6',sh:'#2d2d6d',bio:'A Estrategista. Tem planilha até para o saque.'},
 brenda:{n:'Brenda',skin:'#f6cfae',hair:'#ffd75e',hs:'long',shirt:'#ff7eb6',sh:'#ffffff',bio:'A Repórter da Viagem. Faz story até da areia.'},
 carol:{n:'Carol',skin:'#7a4428',hair:'#1a0f0a',hs:'curly',shirt:'#ff8c2a',sh:'#1d1430',bio:'A Muralha. Defende qualquer bola — menos piada ruim.'},
+julia:{n:'Júlia',skin:'#d9a07a',hair:'#3b2418',hs:'long',shirt:'#b5e550',sh:'#3a3a8a',bio:''},
 luana:{n:'Luana',skin:'#e9b993',hair:'#3a2216',hs:'bun',shirt:'#2bb8c9',sh:'#f4f1de',bio:'A Gerente da Operação. Reservou a casa e manda no cronograma.'}};
 
 /* ---------- DESENHO BASE ---------- */
@@ -111,7 +112,7 @@ function head(k,o={}){const c=C[k],m=o.mood||'happy',talk=o.talk;X.lineWidth=3;X
  if(o.red){X.globalAlpha=o.red*.55;circ(0,0,38,'#ff2a2a');X.globalAlpha=1}
 }
 function ch(k,x,y,o={}){const c=C[k],s=o.s||1;
- const sp=o.walk?sin(T*(o.ws||12)):0,bob=o.walk?-Math.abs(sp)*6:sin(T*3+x*.01)*2,jy=o.jy||0;
+ const sp=o.walk?sin(T*(o.ws||12)):0,bob=o.walk?-Math.abs(sp)*6:sin(T*3+x*.01)*2,jy=o.jy||(o.walk?0:Math.max(0,sin(T*4.5+x*.03))**6*28);
  pos[k]={x,y:y-(200+jy)*s};
  X.save();X.translate(x,y);ell(0,0,34*s,8*s,'#0003');X.scale(s*(o.f||1),s);X.translate(0,-jy);
  X.lineCap='round';X.lineWidth=13;X.strokeStyle=c.skin;
@@ -181,7 +182,7 @@ function lights(n){for(let i=0;i<n;i++){const x=i*W/(n-1);circ(x,60+sin(i)*14+20
 
 /* ---------- CENAS: LOGÍSTICA ---------- */
 const S=[];function scene(chap,d,draw){S.push({chap,d,draw,lines:[]})}
-const keys=Object.keys(C),G1=['victor','breno','gustavo'],G2=['ju','brenda','carol','luana'];
+const keys=Object.keys(C),G1=['victor','breno','gustavo'],G2=['ju','julia','brenda','carol','luana'];
 function info(t,day,time,title,bl){const a=eo(t/.8);X.save();X.translate((a-1)*500,0);
  rr(40,110,520,520,28,'#fff','#1d1430');rr(40,110,520,86,[28,28,0,0],day=='DOMINGO'?'#2bb8c9':'#ff5a36');
  txt(day,70,153,34,'#fff','left','Luckiest Guy',null);txt(time,530,153,34,'#ffd23f','right','Luckiest Guy',null);
@@ -204,12 +205,12 @@ scene('Abertura',9,t=>{bg('#ff8a3d','#ffd23f');sun(W/2,H*.95,240,'#fff2b0');
  const z=eo((t-.8)/1);X.save();X.translate(W/2,220);X.scale(z,z);txt('OPERAÇÃO JIJOCA',0,-30,100,'#fff');X.restore();
  X.globalAlpha=cl(t-1.8);txt('LOGÍSTICA DA VIAGEM',W/2,330,54,'#1d1430','center','Luckiest Guy','#fff');txt('TIANGUÁ → JIJOCA · SÁBADO E DOMINGO',W/2,400,34,'#fff');X.globalAlpha=1});
 
-scene('Quem vai',14,t=>{bg('#8fd8ff','#e6f7ff');txt('7 PESSOAS · 2 CARROS',W/2,70,56,'#ffd23f');
+scene('Quem vai',16,t=>{bg('#8fd8ff','#e6f7ff');txt('8 PESSOAS · 2 CARROS',W/2,70,56,'#ffd23f');
  rr(40,120,580,560,28,'#fff','#1d1430');rr(660,120,580,560,28,'#fff','#1d1430');
  txt('CARRO 1',330,165,44,'#3a6ea5','center','Luckiest Guy',null);txt('CARRO 2',950,165,44,'#e94f37','center','Luckiest Guy',null);if(t>5){rr(790,380,320,46,23,'#ffd23f','#1d1430');txt('MOTORISTA: JULIANA',950,404,24,'#1d1430','center','Luckiest Guy',null)}
  car2(330,330,{col:'#3a6ea5'});car2(950,330,{});
  G1.forEach((k,i)=>{const a=cl((t-1.5-i*.5)*2);if(a>0){X.globalAlpha=a;ch(k,160+i*170,620,{s:.6,arms:'wave'});txt(C[k].n,160+i*170,650,26,'#1d1430','center','Luckiest Guy',null);X.globalAlpha=1}});
- G2.forEach((k,i)=>{const a=cl((t-5.5-i*.5)*2);if(a>0){X.globalAlpha=a;ch(k,750+i*135,620,{s:.6,arms:'wave'});txt(C[k].n,750+i*135,650,26,'#1d1430','center','Luckiest Guy',null);X.globalAlpha=1}})});
+ G2.forEach((k,i)=>{const a=cl((t-5.5-i*.5)*2);if(a>0){X.globalAlpha=a;ch(k,725+i*112,620,{s:.55,arms:'wave'});txt(C[k].n,725+i*112,650,24,'#1d1430','center','Luckiest Guy',null);X.globalAlpha=1}})});
 
 scene('Sábado · antes das 11h',13,t=>{bg('#bfe9ff','#f2fbff');info(t,'SÁBADO','ATÉ 11H','Victor busca|Breno e Gustavo',['Saída da casa do Victor','Pega Breno','Pega Gustavo','Destino: JS Veículos']);
  rr(610,120,630,520,28,'#f4e7c8','#1d1430');const P=[[680,560],[820,330],[1000,520],[1160,250]];
@@ -217,10 +218,10 @@ scene('Sábado · antes das 11h',13,t=>{bg('#bfe9ff','#f2fbff');info(t,'SÁBADO'
  pin(680,560,'VICTOR',true,'#3a6ea5');pin(820,330,'BRENO',k>.28,'#3a6ea5');pin(1000,520,'GUSTAVO',k>.62,'#3a6ea5');pin(1160,250,'JS',k>.98,'#ffd23f');
  miniCar(x,y-10,'#3a6ea5',.4)});
 
-scene('Sábado · 11h',11,t=>{bg('#8fd8ff','#e6f7ff');info(t,'SÁBADO','11:00','Encontro na|JS Veículos',['Local: JS Veículos, Tianguá','Carro 2 chega com a Juliana','Os 2 carros reunidos','Os 7 participantes']);
+scene('Sábado · 11h',11,t=>{bg('#8fd8ff','#e6f7ff');info(t,'SÁBADO','11:00','Encontro na|JS Veículos',['Local: JS Veículos, Tianguá','Carro 2 chega com a Juliana','Os 2 carros reunidos','Os 8 participantes']);
  rr(640,180,580,250,8,'#f4f1de','#1d1430');rr(640,150,580,60,8,'#2b59c3','#1d1430');txt('JS VEÍCULOS',930,180,40,'#fff');
  X.save();X.translate(0,0);car2(lerp(560,780,eo(t/1.5)),520,{col:'#3a6ea5',spin:t<1.5?T*10:0});car2(lerp(1400,1090,eo((t-.8)/1.5)),520,{f:-1,spin:t<2.3?T*10:0});X.restore();
- keys.forEach((k,i)=>{const a=cl((t-2.5-i*.25)*2);if(a>0){X.globalAlpha=a;ch(k,660+i*85,690,{s:.55,arms:t>8?'up':'swing'});X.globalAlpha=1}});clock('11:00')});
+ keys.forEach((k,i)=>{const a=cl((t-2.5-i*.25)*2);if(a>0){X.globalAlpha=a;ch(k,650+i*76,690,{s:.55,arms:t>8?'up':'swing'});X.globalAlpha=1}});clock('11:00')});
 
 scene('Sábado · 12h',13.5,t=>{bg('#5bc0f8','#ffe7a8');info(t,'SÁBADO','12:00','Saída de Tianguá|rumo a Jijoca',['Os 2 carros juntos','Carro 2: Juliana ao volante','Chegada prevista: 14h30','Margem até ~15h30']);
  rr(610,120,630,520,28,'#f4e3b0','#1d1430');X.save();X.beginPath();X.roundRect(610,120,630,520,28);X.clip();X.fillStyle='#2bb8c9';X.beginPath();X.moveTo(860,120);X.quadraticCurveTo(1000,170,1240,160);X.lineTo(1240,120);X.fill();
@@ -244,8 +245,8 @@ scene('Sábado · 19h',20.5,t=>{bg('#0e1036','#2a2366');for(let i=0;i<30;i++)cir
 scene('Sábado · 22h',12,t=>{bg('#0b0d2a','#3b2a5a');
  X.save();X.beginPath();X.rect(580,0,700,H);X.clip();lights(16);X.restore();X.fillStyle='#8a6a4a';X.fillRect(580,560,700,160);
  rr(860,470,150,80,10,'#333','#1d1430');for(let i=0;i<4;i++){const p=(T*.8+i/4)%1;X.globalAlpha=1-p;circ(935+sin(p*6+i)*20,450-p*160,16+p*30,'#ddd');X.globalAlpha=1}
- keys.forEach((k,i)=>ch(k,640+i*95,700,{s:.5,arms:i%2?'up':'hold',f:i>3?-1:1}));
- for(let i=0;i<3;i++){const p=(T+i/3)%1;txt('♪',1180+sin(p*6)*20,500-p*200,30,'#ffd23f','center','Nunito')}info(t,'SÁBADO','~22H','Churrasco e resenha|na casa',['Só entre os 7 amigos','Churrasco e bebidas','Música e confraternização']);});
+ keys.forEach((k,i)=>ch(k,622+i*82,700,{s:.5,arms:i%2?'up':'hold',f:i>3?-1:1}));
+ for(let i=0;i<3;i++){const p=(T+i/3)%1;txt('♪',1180+sin(p*6)*20,500-p*200,30,'#ffd23f','center','Nunito')}info(t,'SÁBADO','~22H','Churrasco e resenha|na casa',['Só entre os 8 amigos','Churrasco e bebidas','Música e confraternização']);});
 
 scene('Domingo · manhã',12,t=>{bg('#5bc0f8','#fff3c4');sun(1200,90,50);
  court(500,false);['victor','gustavo','breno'].forEach((k,i)=>ch(k,lerp(560,700+i*150,eo((t-.5-i*.3)/2)),690,{s:.6,walk:t<2.5+i*.3,arms:t>4?'up':'swing'}));
@@ -254,10 +255,10 @@ scene('Domingo · manhã',12,t=>{bg('#5bc0f8','#fff3c4');sun(1200,90,50);
 scene('Domingo · almoço',15,t=>{bg('#47b6f0','#d9f6ff');
  X.fillStyle='#1fa3c9';X.fillRect(580,330,700,110);X.fillStyle='#f6e2b3';X.fillRect(580,440,700,280);
  rr(760,500,360,90,45,'#5fd4e6','#1d1430');X.fillStyle='#ffd23f';X.beginPath();X.ellipse(680,380,90,32,0,PI,0);X.fill();X.fillStyle='#8a5a2b';X.fillRect(677,380,6,200);
- keys.forEach((k,i)=>ch(k,640+i*95,(i==2||i==3)?600:700,{s:.5,arms:(i==2||i==3)?'up':'swing'}));info(t,'DOMINGO','TARDE','Almoço e tarde|em Jijoca',['Todos reunidos de novo','Opção: Lagom Beach','Ou outro lugar próximo','Almoço, banho e descanso']);});
+ keys.forEach((k,i)=>ch(k,622+i*82,(i==2||i==3)?600:700,{s:.5,arms:(i==2||i==3)?'up':'swing'}));info(t,'DOMINGO','TARDE','Almoço e tarde|em Jijoca',['Todos reunidos de novo','Opção: Lagom Beach','Ou outro lugar próximo','Almoço, banho e descanso']);});
 
 scene('Encerramento',8.5,t=>{bg('#ff9a5a','#ffd9a0');sun(1180,140,50,'#fff0b0');
- X.fillStyle='#e9c890';X.fillRect(560,560,720,160);house(760,580,'#fff','#2bb8c9');keys.forEach((k,i)=>ch(k,640+i*95,700,{s:.5,arms:'hold'}));info(t,'DOMINGO','FIM DA TARDE','Retorno à casa e|fim da viagem',['Organizar as coisas','Arrumar as malas','Encerrar a viagem']);});
+ X.fillStyle='#e9c890';X.fillRect(560,560,720,160);house(760,580,'#fff','#2bb8c9');keys.forEach((k,i)=>ch(k,622+i*82,700,{s:.5,arms:'hold'}));info(t,'DOMINGO','FIM DA TARDE','Retorno à casa e|fim da viagem',['Organizar as coisas','Arrumar as malas','Encerrar a viagem']);});
 
 const RS=[['SÁB','até 11h','Victor busca Breno e Gustavo'],['SÁB','11h','Encontro na JS (Juliana traz o carro 2)'],['SÁB','12h','Saída para Jijoca'],['SÁB','14h30–15h30','Chegada na casa'],['SÁB','19h–22h','Torneio de vôlei de praia'],['SÁB','~22h','Churrasco e resenha'],['DOM','manhã','2º torneio na arena'],['DOM','tarde','Almoço, praia e encerramento']];
 scene('Resumo',18,t=>{bg('#ffcf3f','#ff8a3d');txt('RESUMO DA LOGÍSTICA',W/2,60,50,'#fff');
@@ -268,11 +269,12 @@ scene('Resumo',18,t=>{bg('#ffcf3f','#ff8a3d');txt('RESUMO DA LOGÍSTICA',W/2,60,
  if(t>11){X.globalAlpha=cl(t-11);txt('BOA VIAGEM, GALERA!',W/2,H-20,40,'#fff');X.globalAlpha=1}});
 
 /* ---------- MOTOR ---------- */
+function confetti(t){if(t>2.2)return;for(let i=0;i<70;i++){const x=(i*97%W)+sin(t*3+i)*30,y=-20+t*(260+i%7*60)-((i*37)%200);X.save();X.translate(x,y);X.rotate(t*6+i);X.fillStyle=['#ffd23f','#ff5a36','#2bb8c9','#ff7eb6','#3fae5a'][i%5];X.fillRect(-6,-3,12,6);X.restore()}}
 const starts=[];let total=0;S.forEach(s=>{starts.push(total);total+=s.d});
 function cur(){let i=S.length-1;while(i>0&&starts[i]>T)i--;return i}
 function frame(){const i=cur(),s=S[i],t=T-starts[i];
  const ln=s.lines.find(l=>t>=l[0]&&t<l[1]);pos={talk:ln?ln[2]:null};
- X.save();s.draw(t);X.restore();
+ X.save();s.draw(t);X.restore();confetti(t);
  if(ln&&pos[ln[2]])bubble(pos[ln[2]].x,pos[ln[2]].y,ln[3],C[ln[2]].n);
  if(i>1&&t<1.8){const a=t<1.4?1:1-(t-1.4)/.4;X.globalAlpha=a;rr(W/2-300,H-110,600,70,35,'#ff5a36','#1d1430');txt(s.chap.toUpperCase(),W/2,H-75,36,'#fff','center','Luckiest Guy',null);X.globalAlpha=1}
  // íris de transição
